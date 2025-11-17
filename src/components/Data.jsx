@@ -9,7 +9,7 @@ const Data = () => {
 
     const [message,setMessage] = useState('Enter city name');
    const getWeather = city => {
-       fetch(`${base_url}?q=${city}&appid=${api_key}`)
+       fetch(`${base_url}?q=${city}&appid=${api_key}&units=metric`)
            .then(response => response.json())
            .then(data => {setWeatherInfo({
                country: data.sys.country,
