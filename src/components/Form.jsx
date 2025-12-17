@@ -1,5 +1,7 @@
 const Form = ({getWeather}) => {
 
+
+
     const handleClickSubmit = e => {
         e.preventDefault();
         const city = e.currentTarget.city.value.trim();
