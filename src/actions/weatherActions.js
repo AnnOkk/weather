@@ -1,5 +1,4 @@
 import {api_key, base_url} from "../utils/constants.js";
-
 export const PUT_WEATHER = 'PUT_WEATHER';
 export const PUT_MESSAGE = 'PUT_MESSAGE';
 export const SET_STATUS = 'SET_STATUS';
@@ -21,9 +20,18 @@ export const putMessage = (message) => ({
         payload: message
 })
 
+const defaultState = {
+    weather: {}, //not unnecessary
+    message: '',
+    status: 'loading' //not unnecessary
+}
+
+
+
+
 export const fetchWeather = city => {
     return dispatch => {
-        dispatch(setStatus('Pending'));
+        dispatch(putMessage(defaultState.message));
 
         fetch(`${base_url}?q=${city}&appid=${api_key}&units=metric`)
             .then(res => res.json())
@@ -44,7 +52,7 @@ export const fetchWeather = city => {
                     sunset: new Date(data.sys.sunset * 1000)
                 }));
 
-                dispatch(putMessage('')); //????почему без него не работает
+                // dispatch(putMessage('')); //????почему без него не работает// done
             })
             .catch(e => {
                 console.log(e);
