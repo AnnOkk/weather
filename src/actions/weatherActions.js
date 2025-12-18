@@ -26,10 +26,6 @@ const defaultState = {
     status: 'loading' //not unnecessary
 }
 
-//vot suda zasunut func iz Form
-// export const getCity = (city) => {
-//
-// }
 
 
 export const fetchWeather = city => {
