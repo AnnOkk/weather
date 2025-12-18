@@ -9,9 +9,10 @@ const Form = () => {
 
 
     const handleClickSubmit = e => {
-        e.preventDefault();
+        e.preventDefault();//
+
         if(!city.trim()) return;
-        dispatch(fetchWeather(city.trim()));
+        // dispatch(fetchWeather(city.trim())); //
         setCity('');
     }
 
@@ -23,6 +24,7 @@ const Form = () => {
                 value={city}
                  onChange={(e) => setCity(e.target.value)}/>
             <button
+                onClick={()=>dispatch(fetchWeather(city.trim()))}
                 type={'submit'}>Get Weather</button>
         </form>
     )
