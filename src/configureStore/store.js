@@ -5,7 +5,8 @@ import {thunkEnhancers} from "../enhancers/thunkEnhancer.js";
 
 
 const initialState = {
-    weather: 'Loading...', //TODO this is object!
+    weather: {},
+    status:'loading',
     message: 'Enter city name'
 
 }

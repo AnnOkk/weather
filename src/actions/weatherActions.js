@@ -2,13 +2,19 @@ import {api_key, base_url} from "../utils/constants.js";
 
 export const PUT_WEATHER = 'PUT_WEATHER';
 export const PUT_MESSAGE = 'PUT_MESSAGE';
+export const SET_STATUS = 'SET_STATUS';
+
 
 export const putWeather = (weather) => ({
     type: PUT_WEATHER,
-    payload:
-        weather,
+    payload: weather,
 
 });
+
+export const setStatus = (status) => ({
+    type: SET_STATUS,
+    payload: status,
+})
 
 export const putMessage = (message) => ({
         type: PUT_MESSAGE,

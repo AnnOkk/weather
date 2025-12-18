@@ -8,7 +8,7 @@ const Data = () => {
 
 
     const dispatch = useDispatch();
-    const weather = useSelector((state) => state.weather);
+    const weather = useSelector((state) => state.weather); //?
     const message = useSelector((state) => state.message);
 
 

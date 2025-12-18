@@ -1,4 +1,10 @@
-const Weather = ({weather, message}) => {
+import {useDispatch, useSelector} from "react-redux";
+
+const Weather = () => {
+    const dispatch = useDispatch();
+   const weather = useSelector(state => state.weather);
+   const message = useSelector(state => state.message);
+
     if (message) {
         return (
             <div className={'error'}>{message}</div>
