@@ -11,4 +11,4 @@ const initialState = {
 
 }
 
-export const store = createStore(weatherReducer,initialState,applyMiddleware(thunkEnhancers,loggerEnhancers)) //TODO +reducer
+export const store = createStore(weatherReducer,initialState,applyMiddleware(thunkEnhancers,loggerEnhancers))

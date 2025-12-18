@@ -1,4 +1,4 @@
-import {PUT_MESSAGE, PUT_WEATHER} from "../actions/weatherActions.js";
+import {PUT_MESSAGE, PUT_WEATHER, SET_STATUS} from "../actions/weatherActions.js";
 
 export const weatherReducer = (state, action) => {
     switch (action.type) {
@@ -6,6 +6,8 @@ export const weatherReducer = (state, action) => {
             return {...state, weather: action.payload};
             case PUT_MESSAGE:
                 return {...state, message: action.payload};
+        case SET_STATUS:
+            return {...state, status: action.payload};
             default:
                 return state;
     }

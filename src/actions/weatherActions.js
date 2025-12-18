@@ -23,11 +23,18 @@ export const putMessage = (message) => ({
 
 export const fetchWeather = city => {
     return dispatch => {
-        dispatch(putWeather('Pending'));
+        dispatch(setStatus('Pending'));
 
         fetch(`${base_url}?q=${city}&appid=${api_key}&units=metric`)
             .then(res => res.json())
             .then(data => {
+
+                console.log('API DATA:', data);
+                console.log('COD:', data.cod, typeof data.cod);
+
+                if(+data.cod !== 200) {
+                    throw new Error('Failed to fetch weather data');
+                }
                 dispatch(putWeather({
 
                     country: data.sys.country,
@@ -37,7 +44,7 @@ export const fetchWeather = city => {
                     sunset: new Date(data.sys.sunset * 1000)
                 }));
 
-                dispatch(putMessage(''));
+                dispatch(putMessage('')); //????почему без него не работает
             })
             .catch(e => {
                 console.log(e);

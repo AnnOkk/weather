@@ -1,21 +1,29 @@
 import {useDispatch} from "react-redux";
-import {putWeather} from "../actions/weatherActions.js";
+import {fetchWeather} from "../actions/weatherActions.js";
+import {useState} from "react";
 
 const Form = () => {
 
  const dispatch = useDispatch();
+ const [city,setCity] = useState('');
 
 
     const handleClickSubmit = e => {
         e.preventDefault();
-        const city = e.currentTarget.city.value.trim();
-        dispatch(putWeather(city));
+        if(!city.trim()) return;
+        dispatch(fetchWeather(city.trim()));
+        setCity('');
     }
 
     return (
         <form onSubmit={handleClickSubmit}>
-            <input type={"text"} name={'city'}/>
-            <button type={'submit'}>Get Weather</button>
+            <input
+                type={"text"}
+                name={'city'}
+                value={city}
+                 onChange={(e) => setCity(e.target.value)}/>
+            <button
+                type={'submit'}>Get Weather</button>
         </form>
     )
 }
